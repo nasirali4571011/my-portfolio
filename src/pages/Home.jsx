@@ -64,6 +64,36 @@ const PROCESS = [
   { num: '04', title: 'Deliver & Support', desc: 'Deployed, tested, and handed off with instructions. I remain available for questions.' },
 ];
 
+const TESTIMONIALS = [
+  {
+    id: 1,
+    name: 'Sarah Mitchell',
+    role: 'Owner, SparkClean Co.',
+    text: 'Nasir built our website in under 2 weeks. Inquiries through the contact form doubled in the first month. Clear communication throughout.',
+    initial: 'S',
+    color: '#e8f4f0',
+    accent: '#2d7a5f',
+  },
+  {
+    id: 2,
+    name: 'James Okafor',
+    role: 'Freelance Photographer',
+    text: 'I needed a booking system that actually worked. Nasir delivered exactly what I described, on time and without any back and forth.',
+    initial: 'J',
+    color: '#f0f0f8',
+    accent: '#4a4ab8',
+  },
+  {
+    id: 3,
+    name: 'Layla Hassan',
+    role: 'Content Creator',
+    text: 'My link-in-bio page loads instantly and looks better than anything I could find on Linktree. Exactly what I wanted.',
+    initial: 'L',
+    color: '#fdf0e8',
+    accent: '#b85a20',
+  },
+];
+
 const STACK = [
   { name: 'React', type: 'Frontend' },
   { name: 'Next.js', type: 'Frontend' },
@@ -130,11 +160,16 @@ export default function Home() {
           <span className="logo-mark">NS</span>
           <span className="logo-text">Nasir<span>.</span>dev</span>
         </a>
-        <button className="nav-hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-          <span /><span /><span />
-        </button>
-        <nav className={`nav-links ${menuOpen ? 'open' : ''}`}>
-          {['Work', 'Services', 'Process', 'Stack', 'Contact'].map((item) => (
+        <button
+  className={`nav-hamburger ${menuOpen ? 'active' : ''}`}
+  onClick={() => setMenuOpen(!menuOpen)}
+  aria-label="Toggle menu"
+  aria-expanded={menuOpen}
+>
+  <span /><span /><span />
+</button>
+        <nav className={`nav-links ${menuOpen ? 'open' : 'closed'}`}>
+          {['Work', 'Services', 'Process', 'Stack', 'Testimonials','Contact'].map((item) => (
             <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>
           ))}
           <a href="#contact" className="nav-cta" onClick={() => setMenuOpen(false)}>Let's Talk →</a>
@@ -266,6 +301,45 @@ export default function Home() {
               <div key={tech.name} className="stack-item">
                 <span className="stack-name">{tech.name}</span>
                 <span className="stack-type">{tech.type}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Testimonials ─────────────────────────────── */}
+      <section id="testimonials" className="testimonials-section">
+        <div className="container">
+          <div className="section-label reveal">Client Feedback</div>
+          <h2 className="section-title reveal">What Clients Say</h2>
+          <p className="section-sub reveal">
+            Real feedback from people I have worked with directly.
+          </p>
+          <div className="testimonials-grid">
+            {TESTIMONIALS.map((t, i) => (
+              <div
+                key={t.id}
+                className="testimonial-card reveal"
+                style={{
+                  '--t-bg': t.color,
+                  '--t-accent': t.accent,
+                  animationDelay: `${i * 0.12}s`
+                }}
+              >
+                <div className="testimonial-quote" aria-hidden="true">"</div>
+                <p className="testimonial-text">{t.text}</p>
+                <div className="testimonial-author">
+                  <div
+                    className="testimonial-avatar"
+                    style={{ background: t.color, color: t.accent }}
+                  >
+                    {t.initial}
+                  </div>
+                  <div className="testimonial-info">
+                    <strong className="testimonial-name">{t.name}</strong>
+                    <span className="testimonial-role">{t.role}</span>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
